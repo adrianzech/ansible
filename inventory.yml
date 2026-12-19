@@ -1,37 +1,42 @@
 all:
   children:
     homelab:
+      hosts:
+        home-assistant.local.zech.co:
+          ansible_host: 10.0.30.250
       children:
         qemu_hosts:
           hosts:
-            docker-prod.local.zech.co:
+            mgmt.local.zech.co:
               ansible_host: 10.0.10.100
-            docker-dev.local.zech.co:
+            edge.local.zech.co:
+              ansible_host: 10.0.20.100
+            apps-prod.local.zech.co:
               ansible_host: 10.0.30.100
+            apps-dev.local.zech.co:
+              ansible_host: 10.0.40.100
             git.local.zech.co:
-              ansible_host: 10.0.10.110
-            ansible.local.zech.co:
-              ansible_host: 10.0.10.120
+              ansible_host: 10.0.30.110
         docker_hosts:
           hosts:
-            docker-prod.local.zech.co:
-            docker-dev.local.zech.co:
+            mgmt.local.zech.co:
+            edge.local.zech.co:
+            apps-prod.local.zech.co:
+            apps-dev.local.zech.co:
             git.local.zech.co:
-            ansible.local.zech.co:
         komodo_periphery_hosts:
           hosts:
-            docker-dev.local.zech.co:
+            edge.local.zech.co:
+            apps-prod.local.zech.co:
+            apps-dev.local.zech.co:
             git.local.zech.co:
-            ansible.local.zech.co:
     komodo_update_hosts:
       children:
         komodo_update_core_hosts:
         komodo_update_periphery_hosts:
     komodo_update_core_hosts:
       hosts:
-        docker-prod.local.zech.co:
+        mgmt.local.zech.co:
     komodo_update_periphery_hosts:
       children:
         komodo_periphery_hosts:
-      hosts:
-        docker-prod.local.zech.co:
